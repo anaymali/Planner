@@ -68,8 +68,9 @@ body[data-t=g-sapphire]{--a:#2448a8;--g1:#cddcff;--g2:#e8eeff;--g3:#bfd0fa}
 body[data-t=g-forest]{--a:#2f8f63;--g1:#0d1f17;--g2:#17301f;--g3:#0f2a2a;--bg:#0d1f17;--card:#183326;--ink:#eef5f6;--mut:#b4c6cc}
 body[data-t=g-midnight]{--a:#3f74d1;--g1:#0b1426;--g2:#152647;--g3:#0e2038;--bg:#0b1426;--card:#182844;--ink:#eef5f6;--mut:#b4c6cc}
 body[data-t=pink]{--bg:#fdf0f3;--a:#c74a70;--ink:#43262f;--mut:#8d6a75}
+body{display:flex;flex-direction:column}main{flex:1 0 auto}.credit{text-align:right;padding:0 20px 8px;font-size:11px;font-weight:700;color:var(--mut)}.fab{bottom:32px}@media(max-width:760px){main{padding-bottom:16px}.credit{padding:0 10px calc(72px + env(safe-area-inset-bottom,0px))}}
 </style></head><body>
-<nav id="side"></nav><main id="main">Opening your planner…</main><div id="sheet"></div><div class="bar" id="bar"></div><button class="fab on" data-a="plus">+ Quick add</button>
+<nav id="side"></nav><main id="main">Opening your planner…</main><div id="sheet"></div><div class="bar" id="bar"></div><div class="credit">MADE BY ADHWARYU MALI</div><button class="fab on" data-a="plus">+ Quick add</button>
 <script>
 // Offline storage: everything stays in this browser.
 (()=>{const P="my2027:",doc=k=>({set:async v=>{localStorage.setItem(P+k,JSON.stringify(v));localStorage.setItem("my27stamp",Date.now());window.mirror?.()},onSnapshot(){}});
@@ -266,7 +267,7 @@ return `<h1>Make it <em>yours</em></h1><div class="grid">
 ${h("Your","name",`<input id="name" value="${esc(S.name)}" placeholder="Your name" aria-label="Your name">`)}
 ${h("Pick a","theme",`<div class="row">${Object.entries(THEMES).map(([k,v])=>btn("theme",v,k,(S.theme||"orange")===k)).join("")}</div><div class="row"><label>Accent colour <input type="color" id="accent" value="${esc(S.accent||"#c2540a")}"></label>${btn("accent","Use theme colour")}</div>`)}
 ${h("Show or hide","pages",`<div class="row">${PAGES.filter(p=>p!=="Today"&&p!=="Settings").map(p=>btn("hide",esc(p),p,!hid.includes(p),"Show "+esc(p))).join("")}</div>`)}
-${h("Your","backup",`<div class="row">${dl?btn("export","Export JSON"):""}<label>Import JSON <input type="file" accept=".json" id="import"></label></div>${confirmData?`<p>Replace matching entries with this backup?</p>${btn("import","Yes, import")} ${btn("cancel","Cancel")}`:""}<p class="mut">Saved in this browser only. Export a backup often; it includes photos added in this offline copy.</p>`)}</div>`}
+${h("Your","backup",`<div class="row">${dl?btn("export","Export JSON"):""}<label>Import JSON <input type="file" accept=".json" id="import"></label></div>${confirmData?`<p>Replace matching entries with this backup?</p>${btn("import","Yes, import")} ${btn("cancel","Cancel")}`:""}<p class="mut">Saved in this browser only. Export a backup often; it includes photos added in this offline copy.</p>`)}</div><p class="mut" style="text-align:center">MADE BY ADHWARYU MALI</p>`}
 function nav(){const S=get("settings"),hid=S.hidden||[],due=list("todos").filter(t=>!t.done&&t.d<=today).length;return `<nav><p class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M16 23C9 19 8 11 16 9c8 2 7 10 0 14M16 9v14"/></svg>${esc(S.name||"My")}${S.name?"’s":""} <em>2027</em></p>`+Object.entries(GROUPS).map(([g,o])=>{const a=Object.keys(o).filter(p=>!hid.includes(p));return a.length?(g?`<p class="group">${g}</p>`:"<hr>")+a.map(p=>btn("go",`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${o[p]}"/></svg> ${esc(p)}${p==="Today"&&due?`<b class="count">${due}</b>`:""}`,p,p===page)).join(""):""}).join("")+"</nav>"}
 function render(){
 sync();
